@@ -1,0 +1,76 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 10,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "name": "waybar",
+  "reload_style_on_change": true,
+  "modules-left": [
+    "pulseaudio",
+    "network",
+    "battery"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "niri/window",
+    "custom/notifications",
+    "tray"
+  ],
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%Y-%m-%d %A}"
+  },
+  "niri/window": {
+    "format": "{title}",
+    "max-length": 40,
+    "separate-outputs": true
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟",
+    "format-icons": [
+      "󰕿",
+      "󰖀",
+      "󰕾"
+    ],
+    "on-click": "pavucontrol"
+  },
+  "network": {
+    "format-wifi": "󰤨 {essid}",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "tooltip-format": "{ifname} {ipaddr}"
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂅 {capacity}%",
+    "format-plugged": "󰂅 {capacity}%",
+    "format-icons": [
+      "󰁻",
+      "󰁽",
+      "󰁿",
+      "󰂁",
+      "󰂃"
+    ],
+    "states": {
+      "warning": 20,
+      "critical": 10
+    }
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+  "custom/notifications": {
+    "format": "󰂚 {}",
+    "exec": "~/.local/bin/notif-history.sh --count",
+    "interval": 15,
+    "on-click": "~/.local/bin/notif-history.sh",
+    "tooltip": false
+  }
+}

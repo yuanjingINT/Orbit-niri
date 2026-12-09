@@ -1,0 +1,5 @@
+#!/bin/sh
+# Arch 字符 3D 旋转动画 + 右侧系统信息（arch.c + --info-cmd 补丁）
+# 快捷键：空格暂停，+/- 调速，C 换配色，H/L 左右转，J/K 上下倾，Q/Esc 退出
+# 示例：fastfetch-3d --speed 0.5 --fps 30 --palette ice
+exec "$HOME/.local/bin/arch3d" --info-cmd "/usr/bin/fastfetch -l none --pipe false" "$@"

@@ -1,0 +1,256 @@
+@import url("./materia-colors.css");
+
+* {
+    font-family: "Material Symbol Rounded", "JetBrainsMono Nerd Font", "Noto Sans CJK SC", Noto Sans;
+    font-size: 14px;
+}
+
+window#waybar {
+    background-color: @background;
+    transition: background-color 0.25s;
+    color: @on_surface;
+    padding: 5px;
+}
+
+window#waybar.empty {
+    background-color: transparent;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+window .modules-left {
+    padding: 0px;
+    transition: opacity 0.25s; 
+}
+
+window .modules-right {
+    padding: 0px;
+}
+
+window#waybar.empty .modules-left {
+    color: transparent;
+}
+
+window#waybar.empty .modules-right {
+    color: transparent;
+}
+
+window#waybar.empty #scratchpad:hover {
+    color: @on_surface;
+    transition: color 0.25s, padding 0.25s, background-color 0.25s;
+    background-color: @background;
+}
+
+window#waybar.empty #cpu:hover {
+    color: @on_surface;
+    transition: color 0.25s, padding 0.25s, background-color 0.25s;
+    background-color: @background;
+}
+
+window#waybar.empty #memory:hover {
+    color: @on_surface;
+    transition: color 0.25s, padding 0.25s, background-color 0.25s;
+    background-color: @background;
+}
+
+window#waybar.empty #pulseaudio:hover {
+    color: @on_surface;
+    transition: color 0.25s, padding 0.25s, background-color 0.25s;
+    background-color: @background;
+}
+
+window#waybar.empty #network:hover {
+    color: @on_surface;
+    transition: color 0.25s, padding 0.25s, background-color 0.25s;
+    background-color: @background;
+}
+
+window#waybar.empty #power-profiles-daemon:hover {
+    color: @on_surface;
+    transition: color 0.25s, padding 0.25s, background-color 0.25s;
+    background-color: @background;
+}
+
+window#waybar.empty #battery:hover {
+    color: @on_surface;
+    transition: color 0.25s, padding 0.25s, background-color 0.25s;
+    background-color: @background;
+}
+
+window#waybar.empty #tray {
+    opacity: 0;
+}
+
+window#waybar.empty #tray:hover {
+    color: @on_surface;
+    transition: opacity 0.25s, padding 0.25s;
+    opacity: 1;
+    background-color: @background;
+}
+
+window#waybar.empty #clock:hover {
+    color: @on_surface;
+    transition: color 0.25s, padding 0.25s, background-color 0.25s;
+    background-color: @background;
+}
+
+#workspaces {
+    background-color: transparent;
+    margin: 0px;
+    color: @color7;
+    }
+
+window#waybar.empty #workspaces {
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+window#waybar.empty #workspaces:hover {
+    opacity: 1;
+    transition: opacity 0.25s;
+    background-color: @background;
+}
+
+#workspaces button {
+    color: @on_surface;
+    padding: 0 5px;
+    background-color: transparent;
+    transition: background 0.15s, min-width 0.15s;
+    min-width: 19px;
+    border-width: 0px;
+    border-radius: 0;
+}
+
+#workspaces button:hover {
+    box-shadow: inset 0 3px 0 0 alpha(@primary, 0.5);
+    min-width: 19px;
+    border-width: 0px;
+}
+
+#workspaces button.focused {
+    box-shadow: inset 0 3px 0 0 @primary;
+    min-width: 30px;
+    border-width: 0px;
+}
+
+#workspaces button.urgent {
+    background-color: rgba(235, 77, 75, 0.8);
+}
+
+#mode {
+    background-color: transparent;
+    margin: 0px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+#tray {
+    margin-right: 3px;
+    margin-left: 8px;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+#clock {
+    background-color: transparent;
+    transition: color 0.25s;
+    padding: 0 2.5px;
+}
+
+#battery {
+    background-color: transparent;
+    transition: color 0.25s;
+    padding: 0 2.5px;
+}
+
+#battery.charging, #battery.plugged {
+    color: #26A65B;
+    background-color: transparent;
+    transition: color 0.25s;
+}
+
+window#waybar.empty #battery.charging, #battery.plugged {
+    color: transparent;
+}
+
+window#waybar.empty #battery.charging:hover, #battery.plugged {
+    color: #26A658
+}
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+
+/* Using steps() instead of linear as a timing function to limit cpu usage */
+#battery.critical:not(.charging) {
+    background-color: transparent;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#cpu {
+    background-color: transparent ;  
+    transition: color 0.25s;
+    padding: 0 2.5px;
+}
+
+#memory {
+    background-color: transparent;
+    transition: color 0.25s;
+    padding: 0 2.5px;
+}
+
+#network {
+    background-color: transparent;
+    transition: color 0.25s;
+    padding: 0 2.5px;
+}
+
+#pulseaudio {
+    background-color: transparent;
+    transition: color 0.25s;
+    padding: 0 2.5px;
+}
+
+#power-profiles-daemon {
+    background-color: transparent;
+    transition: color 0.25s;
+    padding: 0 2.5px;
+}
+
+#tray {
+    background-color: transparent;
+    transition: opacity 0.25s;
+    padding: 0 2.5px;
+}
+
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #eb4d4b;
+}
+
+#scratchpad {
+    background: transparent;
+    transition: color 0.25s;
+}
+
+#scratchpad.empty {
+	background-color: transparent;
+}
+

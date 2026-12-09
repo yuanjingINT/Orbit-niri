@@ -1,0 +1,601 @@
+{
+  "config_version": 6,
+  "active_provider": "opencode",
+  "active_provider_models": [
+    {
+      "provider_id": "basalt-qwen4",
+      "model": "Qwen4-35B-A3B"
+    }
+  ],
+  "active_multimodal_provider_models": [
+    {
+      "provider_id": "basalt-qwen4",
+      "model": "Qwen4-35B-A3B"
+    }
+  ],
+  "providers": [
+    {
+      "id": "antigravity",
+      "display_name": "Antigravity",
+      "base_url": "",
+      "enabled": false,
+      "protocol": "antigravity",
+      "models": [
+        "gemini-3.8-flash-high",
+        "gemini-3.8-flash-medium",
+        "gemini-3.8-flash-low",
+        "gemini-3.7-flash-high",
+        "gemini-3.7-flash-medium",
+        "gemini-3.7-flash-low",
+        "gemini-3.6-flash-high",
+        "gemini-3.6-flash-medium",
+        "gemini-3.6-flash-low",
+        "gemini-3.1-pro-high",
+        "gemini-3.1-pro-low",
+        "claude-sonnet-4-6",
+        "claude-opus-4-6-thinking",
+        "gpt-oss-120b-medium"
+      ],
+      "default_model": "gemini-3.8-flash-high"
+    },
+    {
+      "id": "claude-code",
+      "display_name": "Claude Code",
+      "base_url": "",
+      "enabled": false,
+      "protocol": "claude-code",
+      "models": [
+        "fable",
+        "opus",
+        "sonnet",
+        "haiku"
+      ],
+      "default_model": "sonnet"
+    },
+    {
+      "id": "codebuddy",
+      "display_name": "CodeBuddy",
+      "base_url": "",
+      "enabled": false,
+      "protocol": "codebuddy",
+      "models": [
+        "hy4-preview-f",
+        "hy3",
+        "hy3-x",
+        "deepseek-v4.1-flash",
+        "glm-5.3",
+        "glm-5.3-flash",
+        "glm-5.2",
+        "glm-5.1",
+        "glm-5v-turbo",
+        "minimax-m3",
+        "minimax-m2.7",
+        "kimi-k3-1",
+        "kimi-k2.8-preview",
+        "kimi-k2.7",
+        "kimi-k2.6",
+        "deepseek-v4-pro"
+      ],
+      "default_model": "glm-5.3"
+    },
+    {
+      "id": "codex",
+      "display_name": "Codex",
+      "base_url": "",
+      "enabled": false,
+      "protocol": "codex",
+      "models": [
+        "gpt-5.6-terra",
+        "gpt-5.6-sol",
+        "gpt-5.6-luna",
+        "gpt-5.5",
+        "gpt-5.4",
+        "gpt-5.4-mini",
+        "gpt-5.2"
+      ],
+      "default_model": "gpt-5.6-terra"
+    },
+    {
+      "id": "opencode",
+      "display_name": "opencode Zen",
+      "base_url": "https://opencode.ai/zen/v1",
+      "models": [
+        "big-pickle"
+      ],
+      "model_context_window": {
+        "big-pickle": 272000
+      },
+      "default_model": "big-pickle"
+    },
+    {
+      "id": "openai",
+      "display_name": "OpenAI",
+      "base_url": "https://api.openai.com/v1"
+    },
+    {
+      "id": "anthropic",
+      "display_name": "Anthropic",
+      "base_url": "https://api.anthropic.com/v1",
+      "protocol": "anthropic",
+      "api_key": "$env:ANTHROPIC_API_KEY"
+    },
+    {
+      "id": "deepseek",
+      "display_name": "DeepSeek",
+      "base_url": "https://api.deepseek.com"
+    },
+    {
+      "id": "gemini",
+      "display_name": "Gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai"
+    },
+    {
+      "id": "xiaomi",
+      "display_name": "Xiaomi",
+      "base_url": "https://token-plan-sgp.xiaomimimo.com/v1"
+    },
+    {
+      "id": "minimax",
+      "display_name": "Minimax",
+      "base_url": "https://api.minimaxi.com/v1",
+      "api_key": "REPLACE_WITH_YOUR_API_KEY",
+      "models": [
+        "MiniMax-M3.1-Flash"
+      ],
+      "model_context_window": {
+        "MiniMax-M3.1-Flash": 1000000
+      },
+      "model_modalities": {
+        "MiniMax-M3.1-Flash": [
+          "text",
+          "image",
+          "video"
+        ]
+      },
+      "default_model": "MiniMax-M3.1-Flash"
+    },
+    {
+      "id": "openrouter",
+      "display_name": "OpenRouter",
+      "base_url": "https://openrouter.ai/api/v1"
+    },
+    {
+      "id": "ollama",
+      "display_name": "Ollama",
+      "base_url": "http://localhost:11434/v1"
+    },
+    {
+      "id": "lmstudio",
+      "display_name": "LMStudio",
+      "base_url": "http://localhost:1234/v1"
+    },
+    {
+      "id": "opencodego",
+      "display_name": "OpenCode Go",
+      "base_url": "https://opencode.ai/zen/go/v1"
+    },
+    {
+      "id": "strata-qwen4",
+      "display_name": "Strata Qwen4 (本地)",
+      "base_url": "http://127.0.0.1:8081/v1",
+      "api_key": "strata-local",
+      "models": [
+        "qwen4-35b-a3b"
+      ],
+      "model_context_window": {
+        "qwen4-35b-a3b": 131072
+      },
+      "model_modalities": {
+        "qwen4-35b-a3b": [
+          "text",
+          "image"
+        ]
+      },
+      "default_model": "qwen4-35b-a3b"
+    },
+    {
+      "id": "basalt-qwen4",
+      "display_name": "Basalt Qwen4 (本地)",
+      "base_url": "http://127.0.0.1:8082/v1",
+      "api_key": "basalt-local",
+      "models": [
+        "Qwen4-35B-A3B"
+      ],
+      "model_context_window": {
+        "Qwen4-35B-A3B": 131072
+      },
+      "api_model_overrides": {
+        "Qwen4-35B-A3B": "qwen4-35b-a3b-basalt"
+      },
+      "model_modalities": {
+        "Qwen4-35B-A3B": [
+          "text",
+          "image",
+          "video"
+        ]
+      },
+      "default_model": "Qwen4-35B-A3B"
+    }
+  ],
+  "context": {
+    "tool_output_spill_bytes": 50000,
+    "compact_at_ratio": null,
+    "trim_at_ratio": 0.9,
+    "trim_batch_ratio": 0.15,
+    "on_overflow": "compact",
+    "default_context_window": 168000,
+    "compact_force_ratio": 0.9,
+    "compact_tail_tokens": null,
+    "tool_result_prune_chars": 8192,
+    "tool_result_prune_head_chars": 4096,
+    "tool_result_prune_tail_chars": 1024,
+    "compact_cache_reuse": true,
+    "compact_restore_files": 5,
+    "compact_restore_file_tokens": 4000,
+    "compact_restore_total_tokens": 24000,
+    "compact_transcript_export": true
+  },
+  "tools": {
+    "enabled": true,
+    "max_rounds": 0,
+    "loading_mode": "stub",
+    "persist_loaded_tools": true,
+    "subagent_concurrency": 4,
+    "default_timeout_secs": 180,
+    "command_deny": [
+      "rm -rf /",
+      "rm -rf ~",
+      "mkfs.",
+      "dd if=/dev/zero of=/dev/",
+      ":(){ :|:& };:"
+    ],
+    "block_dangerous_commands": true,
+    "sandbox": {
+      "default_enabled": false,
+      "readable": [
+        "~/.rustup",
+        "~/.local",
+        "~/.gitconfig"
+      ],
+      "writable": [
+        "~/.cargo",
+        "~/.npm"
+      ]
+    }
+  },
+  "mcp": {
+    "enabled": false,
+    "servers": []
+  },
+  "skills": {
+    "enabled": true,
+    "allow_command_execution": true
+  },
+  "display": {
+    "language": "auto",
+    "expand_reasoning": false,
+    "expand_tool_calls": false,
+    "readable_tool_names": true,
+    "show_token_usage": true,
+    "mixed_model_endpoint_display": "interactive",
+    "command_output_lines": 10,
+    "thinking_scroll_lines": 10,
+    "cross_session_preview_lines": 10,
+    "fold_timeline": true,
+    "banner": true
+  },
+  "notifications": {
+    "enabled": true,
+    "on_turn_complete": true,
+    "sound": true,
+    "job_writeback_to_terminal": true
+  },
+  "prompt": {
+    "prompts_dir": "prompts",
+    "identities_dir": "identities",
+    "user_identity_file": "user-identity.md",
+    "active_persona": "dito",
+    "active_identity": "",
+    "persona_reminder": false,
+    "persona_reminder_interval": 3
+  },
+  "plugins": {
+    "web": {
+      "enabled": true,
+      "max_results": 2,
+      "tavily_api_keys": [],
+      "firecrawl_api_keys": [],
+      "anysearch_api_keys": [],
+      "exa_api_keys": [],
+      "searxng_base_url": ""
+    },
+    "web_images": {
+      "enabled": true,
+      "source_mode": "auto",
+      "max_results": 5,
+      "max_download_mb": 4.0,
+      "safe_search": true,
+      "timeout_seconds": 20
+    },
+    "vision": {
+      "enabled": true,
+      "prefer_current_multimodal_model": true,
+      "vision_provider_id": "strata-qwen4",
+      "vision_model": "qwen4-35b-a3b",
+      "video_provider_id": "",
+      "video_model": "",
+      "response_header_timeout_seconds": 3600,
+      "stream_idle_timeout_seconds": 3600,
+      "image_timeout_seconds": 3600,
+      "preview_with_chafa": true
+    },
+    "exchange_rate": {
+      "enabled": false,
+      "api_key": "",
+      "free_fallback_enabled": true
+    },
+    "image_generation": {
+      "enabled": false,
+      "provider_type": "openai",
+      "base_url": "https://api.openai.com",
+      "api_keys": [],
+      "model": "gpt-image-1",
+      "default_aspect_ratio": "自动",
+      "default_resolution": "1K",
+      "output_dir": "~/.miyu/home/pictures/generated-images",
+      "auto_print": true,
+      "timeout_seconds": 180
+    },
+    "print_image": {
+      "enabled": true,
+      "width_percent": 45,
+      "height_percent": 35
+    },
+    "memes": {
+      "enabled": true,
+      "persona_libraries": {
+        "dito": "dito"
+      },
+      "width_percent": 35,
+      "height_percent": 25,
+      "max_image_mb": 10,
+      "search_max_results": 1,
+      "allow_gif_animation": false,
+      "auto_send_enabled": false,
+      "auto_send_platform_enabled": true,
+      "auto_send_probability": 0.2
+    },
+    "knowledge_base": {
+      "enabled": true,
+      "data_dir": "",
+      "max_search_results": 5,
+      "snippet_context_chars": 240,
+      "proximity_window_chars": 512,
+      "max_read_lines": 200,
+      "max_file_size_kb": 1024,
+      "allowed_extensions": ".txt,.md,.json,.jsonc,.json5,.yaml,.yml,.csv,.log,.py,.js,.ts,.jsx,.tsx,.mjs,.cjs,.html,.css,.scss,.sass,.less,.cfg,.ini,.conf,.toml,.kdl,.desktop,.service,.timer,.socket,.target,.mount,.rules,.network,.netdev,.properties,.hjson,.ron,.rst,.xml,.sh,.bash,.zsh,.fish,.nu,.ps1,.lua,.nix,.rasi,.yuck,.sql,.rs,.go,.c,.h,.cpp,.hpp,.java,.kt,.php,.rb,.pl,.org,.adoc,.tex",
+      "allowed_filenames": ".env,.env.local,.env.example,.env.sample,.envrc,.editorconfig,.gitignore,.gitattributes,.npmrc,.vimrc,.bashrc,.zshrc,.profile,.xinitrc,.xresources,config,dockerfile,containerfile,makefile,justfile,procfile,pkgbuild",
+      "upload_tool_enabled": true,
+      "embedding_enabled": false,
+      "embedding_provider_id": "",
+      "embedding_model": "",
+      "semantic_chunk_chars": 512,
+      "semantic_chunk_overlap": 80,
+      "semantic_top_k": 5,
+      "semantic_min_score": 0.25,
+      "keyword_strong_score_threshold": 180.0,
+      "embedding_timeout_seconds": 60
+    },
+    "archlinux": {
+      "enabled": true
+    },
+    "memory": {
+      "enabled": true,
+      "evicted_context_enabled": true,
+      "association_enabled": true,
+      "auto_diary_enabled": true,
+      "auto_fact_enabled": true,
+      "diary_batch_size": 14,
+      "short_diary_retention_days": 14,
+      "diary_promotion_recalls": 3,
+      "organizer_timeout_seconds": 120,
+      "auto_skill_enabled": false,
+      "association_facts": 5,
+      "association_episodes": 3,
+      "association_max_chars": 1800,
+      "association_entry_chars": 120,
+      "association_dedup": true,
+      "snippet_chars": 500,
+      "forget_after_days": 90,
+      "forgetting_enabled": true,
+      "forgetting_half_life_days": 7.0,
+      "forgetting_min_strength": 0.15,
+      "forgetting_review_boost": 0.35,
+      "learning_min_task_chars": 16,
+      "learning_min_method_chars": 120
+    },
+    "file_sharing": {
+      "enabled": true,
+      "max_shared_file_bytes": 0
+    },
+    "claude_code": {
+      "binary": "",
+      "permission_mode": "bypassPermissions",
+      "native_tools": "all",
+      "miyu_tools": "all",
+      "idle_timeout_seconds": 300,
+      "prefer_subscription": true
+    },
+    "antigravity": {
+      "binary": "",
+      "native_tools": "all",
+      "miyu_tools": "all",
+      "miyu_tools_eager": true,
+      "idle_timeout_seconds": 300,
+      "print_timeout_seconds": 86400,
+      "reuse_process": true,
+      "reuse_idle_seconds": 600
+    },
+    "codex": {
+      "binary": "",
+      "native_tools": "all",
+      "miyu_tools": "all",
+      "sandbox_mode": "danger-full-access",
+      "ignore_user_config": true,
+      "idle_timeout_seconds": 300
+    },
+    "codebuddy": {
+      "binary": "",
+      "permission_mode": "bypassPermissions",
+      "native_tools": "all",
+      "miyu_tools": "all",
+      "idle_timeout_seconds": 300
+    }
+  },
+  "system_prompt_file": "system-prompt.md",
+  "oobe_done": true,
+  "terminal_session_mode": "normal",
+  "tui_start_session": "new",
+  "platforms": {
+    "terminal_outreach": true,
+    "qq": {
+      "enabled": true,
+      "reverse_ws_port": 8300,
+      "access_token": "REPLACE_WITH_YOUR_TOKEN",
+      "admin_users": [],
+      "allow_non_admin_host_tools": false,
+      "group_intermediate_messages": false,
+      "private_intermediate_messages": false,
+      "user_identification": true,
+      "show_group_name": true,
+      "memory": {
+        "write_enabled": true
+      },
+      "private_chats": {
+        "whitelist": [
+          1789717955
+        ],
+        "friend_requests_require_private_whitelist": true,
+        "allow_non_whitelist": true,
+        "non_whitelist_rate_limit": {
+          "max_messages": 5,
+          "window_seconds": 300
+        }
+      },
+      "group_chats": {
+        "whitelist": [
+          347030813,
+          460934063,
+          709583757,
+          994368752,
+          1003627509
+        ],
+        "trigger_keywords": ["dito", "Dito", "zdjd", "蒂特特"],
+        "whitelist_rate_limit": {
+          "max_messages": 0,
+          "window_seconds": 60
+        },
+        "allow_non_whitelist": false,
+        "non_whitelist_rate_limit": {
+          "max_messages": 5,
+          "window_seconds": 300
+        }
+      },
+      "text_models": [
+        {
+          "provider_id": "basalt-qwen4",
+          "model": "Qwen4-35B-A3B"
+        }
+      ],
+      "multimodal_models": [
+        {
+          "provider_id": "basalt-qwen4",
+          "model": "Qwen4-35B-A3B"
+        }
+      ],
+      "non_whitelist_text_models": [
+        {
+          "provider_id": "basalt-qwen4",
+          "model": "Qwen4-35B-A3B"
+        }
+      ],
+      "plugins": {
+        "qq_group_join_approval": {
+          "settings": {
+            "text_models": [
+              {
+                "model": "Qwen4-35B-A3B",
+                "provider_id": "basalt-qwen4"
+              }
+            ]
+          }
+        },
+        "real_context": {
+          "settings": {
+            "affection_text_models": [
+              {
+                "model": "Qwen4-35B-A3B",
+                "provider_id": "basalt-qwen4"
+              }
+            ],
+            "text_models": [
+              {
+                "model": "Qwen4-35B-A3B",
+                "provider_id": "basalt-qwen4"
+              }
+            ]
+          }
+        }
+      },
+      "asset_base_url": "",
+      "max_reply_chars": 3000
+    }
+  },
+  "accounts": {
+    "member_plugins": null,
+    "member_personas": true
+  },
+  "voice": {
+    "enabled": true,
+    "wake_keywords": [
+      "未有未有",
+      "密友密友",
+      "miyumiyu",
+      "みゆみゆ"
+    ],
+    "wake_threshold": 0.25,
+    "wake_boost": 1.0,
+    "stt_threads": 2,
+    "stt_language": "zh",
+    "stt_unload_seconds": 60,
+    "follow_up_seconds": 30,
+    "min_utterance_chars": 2,
+    "sounds": true,
+    "sound_volume": 0.6,
+    "notify_reply_chars": 120,
+    "dictation_auto_submit": false,
+    "tts": {
+      "enabled": true,
+      "max_chars": 300,
+      "preview_text": "今天也是充满希望的一天",
+      "minimax": {
+        "api_key": "REPLACE_WITH_YOUR_API_KEY",
+        "base_url": "https://api.minimaxi.com/v1",
+        "model": "speech-2.6-turbo",
+        "voice_id": "Chinese_sweet_girl_nv1",
+        "speed": 1.0,
+        "vol": 1.0,
+        "pitch": 0,
+        "emotion": "",
+        "language_boost": "auto"
+      },
+      "mimo": {
+        "base_url": "https://api.xiaomimimo.com/v1",
+        "model": "mimo-v2.5-tts",
+        "voice": "mimo_default",
+        "style": "",
+        "prompt": ""
+      }
+    }
+  }
+}

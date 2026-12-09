@@ -1,0 +1,86 @@
+{
+  "songs": [
+    {
+      "id": 210049,
+      "name": "布拉格广场",
+      "ar": [
+        {
+          "id": 7219,
+          "name": "蔡依林"
+        },
+        {
+          "id": 6452,
+          "name": "周杰伦"
+        }
+      ],
+      "al": {
+        "id": 21349,
+        "name": "看我72变",
+        "picUrl": "http://p3.music.126.net/8D2Pd7EuvGboMyE2xWc47A==/109951172453712025.jpg"
+      },
+      "dt": 294600,
+      "fee": 1,
+      "source": "",
+      "sId": ""
+    },
+    {
+      "id": 509781655,
+      "name": "想你就写信 (Live)",
+      "ar": [
+        {
+          "id": 6452,
+          "name": "周杰伦"
+        },
+        {
+          "id": 12010120,
+          "name": "李硕"
+        },
+        {
+          "id": 12319226,
+          "name": "张鑫"
+        }
+      ],
+      "al": {
+        "id": 36412633,
+        "name": "中国新歌声第二季 第13期",
+        "picUrl": "http://p3.music.126.net/yD9vbpuILH-tqNRIaP640g==/109951163038292176.jpg"
+      },
+      "dt": 238698,
+      "fee": 1,
+      "source": "",
+      "sId": ""
+    },
+    {
+      "id": 1943043408,
+      "name": "篇章",
+      "ar": [
+        {
+          "id": 10562,
+          "name": "张韶涵"
+        },
+        {
+          "id": 47091532,
+          "name": "王赫野"
+        }
+      ],
+      "al": {
+        "id": 144252333,
+        "name": "篇章",
+        "picUrl": "http://p4.music.126.net/p3fCnhBOFHf1e7Ram6cmRw==/109951167430846268.jpg"
+      },
+      "dt": 249034,
+      "fee": 1,
+      "source": "netease",
+      "sId": "1943043408"
+    }
+  ],
+  "playlists": [
+    {
+      "id": 14060780136,
+      "name": "快乐的歌，其实每天都有小美好",
+      "playCount": 46958,
+      "trackCount": 49,
+      "coverImgUrl": null
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+// 由 cursor-shake 服务自动改写，别手改。
+cursor {
+    xcursor-theme "Bibata-Modern-Ice"
+    xcursor-size 24
+}

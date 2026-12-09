@@ -1,0 +1,27 @@
+[general]
+download_dir = "~/Music/ncm"
+first_run_done = true
+language = "zh"
+quality = "hires"
+
+[jamendo]
+client_id = ""
+
+[meting]
+cookie = ""
+url = "http://127.0.0.1:8123"
+
+[netease]
+api_base = "http://127.0.0.1:3000"
+
+[ui]
+animations = true
+equalizer = true
+spinner = true
+theme = "md3"
+wave_spacing = 1
+wave_vpad = 1
+
+[ytdlp]
+binary = "yt-dlp"
+proxy = ""

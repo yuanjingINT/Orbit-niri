@@ -1,0 +1,8 @@
+#!/bin/sh
+# fastfetch 包装器：
+#   无参数 + 终端里 → arch3d 3D 旋转动画 + 右侧显示系统信息（Ctrl+C/Q 停止）
+#   带参数 → 原样传给真正的 fastfetch
+if [ $# -eq 0 ] && [ -t 1 ]; then
+    exec "$HOME/.local/bin/arch3d" --info-cmd "/usr/bin/fastfetch -l none --pipe false" "$@"
+fi
+exec /usr/bin/fastfetch "$@"

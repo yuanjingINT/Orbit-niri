@@ -1,0 +1,8 @@
+{
+  "download_location": "local",
+  "usb_mount": "",
+  "usb_device": "/dev/sda",
+  "quality": "hires",
+  "play_mode": "shuffle",
+  "source": "aggregate"
+}

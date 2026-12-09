@@ -1,0 +1,27 @@
+{
+  "disabled": [],
+  "scripts": [
+    {
+      "always_loaded": null,
+      "description": "",
+      "display_name": "",
+      "groups": [],
+      "id": "basalt_image_shrink",
+      "load_policy": "summary",
+      "parameters": null,
+      "path": "basalt-image-shrink.py",
+      "timeout_seconds": null
+    },
+    {
+      "always_loaded": null,
+      "description": "",
+      "display_name": "",
+      "groups": [],
+      "id": "bilibili_view",
+      "load_policy": "summary",
+      "parameters": null,
+      "path": "bilibili-view.py",
+      "timeout_seconds": null
+    }
+  ]
+}
