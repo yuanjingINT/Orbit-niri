@@ -41,3 +41,15 @@ miniri/
 │   └── etc-environment.d/
 └── README.md
 ```
+
+## 一键安装（curl | bash）
+
+```sh
+# GitHub（推荐）
+curl -fsSL https://raw.githubusercontent.com/yuanjingINT/miniri/main/bootstrap.sh | bash
+
+# GitLab 镜像
+curl -fsSL https://git.tuxai.org/personal/miniri/-/raw/main/bootstrap.sh | bash
+```
+
+引导脚本自动优先 GitHub，拉不动时回退 GitLab 镜像。
