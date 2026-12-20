@@ -1,0 +1,13 @@
+#!/bin/sh
+if data=$(makoctl history -j 2>/dev/null); then
+    count=$(printf '%s' "$data" | jq -r 'if type=="array" then length else (.data[0] | length) end')
+    if [ "$1" = open ]; then
+        if [ "$count" -gt 0 ]; then exec "$HOME/.local/bin/notif-history.sh"; fi
+        exec notify-send -t 2000 '最近通知' '暂无通知'
+    fi
+else
+    [ "$1" = open ] && exit 0
+    printf '{"text":" ","tooltip":"通知服务不可用"}\n'
+    exit 0
+fi
+printf '{"text":"%s","tooltip":"通知历史 · %s 条"}\n' "$count" "$count"

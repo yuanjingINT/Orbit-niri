@@ -1,76 +1,179 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 32,
-  "spacing": 10,
-  "margin-top": 0,
-  "margin-left": 0,
-  "margin-right": 0,
-  "name": "waybar",
+  "height": 36,
+  "spacing": 0,
+  "fixed-center": true,
   "reload_style_on_change": true,
   "modules-left": [
-    "pulseaudio",
-    "network",
-    "battery"
+    "custom/moss",
+    "niri/workspaces",
+    "cpu",
+    "memory",
+    "temperature",
+    "niri/window"
   ],
   "modules-center": [
+    "clock#date",
     "clock"
   ],
   "modules-right": [
-    "niri/window",
+    "tray",
+    "custom/screenrec",
+    "custom/clipboard",
+    "custom/screenshot",
     "custom/notifications",
-    "tray"
+    "network",
+    "pulseaudio",
+    "battery"
   ],
-  "clock": {
-    "format": "{:%H:%M}",
-    "tooltip-format": "{:%Y-%m-%d %A}"
+  "custom/moss": {
+    "format": " ",
+    "tooltip-format": "MOSS  ·  应用列表    Super + D",
+    "on-click": "fuzzel"
+  },
+  "niri/workspaces": {
+    "format": "{value}",
+    "all-outputs": false,
+    "enable-bar-scroll": true,
+    "display-condition": "show-all"
+  },
+  "cpu": {
+    "interval": 5,
+    "format": "<span foreground='#a7a7ad' size='small' weight='bold'>CPU</span> {usage}%",
+    "states": {
+      "warning": 75,
+      "critical": 90
+    },
+    "on-click": "foot -e btop",
+    "disable-on-sleep": true
+  },
+  "memory": {
+    "interval": 10,
+    "format": "<span foreground='#a7a7ad' size='small' weight='bold'>MEM</span> {percentage}%",
+    "tooltip-format": "内存   {used:0.1f} / {total:0.1f} GiB",
+    "on-click": "foot -e btop",
+    "states": {
+      "warning": 75,
+      "critical": 90
+    },
+    "disable-on-sleep": true
+  },
+  "temperature": {
+    "hwmon-name": "coretemp",
+    "input-filename": "temp1_input",
+    "interval": 10,
+    "format": " {temperatureC}°C",
+    "warning-threshold": 85,
+    "critical-threshold": 102,
+    "tooltip-format": "处理器封装温度   {temperatureC}°C",
+    "on-click": "foot -e btop",
+    "disable-on-sleep": true
   },
   "niri/window": {
     "format": "{title}",
-    "max-length": 40,
-    "separate-outputs": true
+    "separate-outputs": true,
+    "max-length": 35
   },
-  "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰝟",
-    "format-icons": [
-      "󰕿",
-      "󰖀",
-      "󰕾"
-    ],
-    "on-click": "pavucontrol"
+  "clock#date": {
+    "locale": "zh_CN.UTF-8",
+    "format": "{:L%m月%d日  %A}",
+    "tooltip-format": "{:L%Y年%m月%d日  %A}"
   },
-  "network": {
-    "format-wifi": "󰤨 {essid}",
-    "format-ethernet": "󰈀",
-    "format-disconnected": "󰤭",
-    "tooltip-format": "{ifname} {ipaddr}"
-  },
-  "battery": {
-    "format": "{icon} {capacity}%",
-    "format-charging": "󰂅 {capacity}%",
-    "format-plugged": "󰂅 {capacity}%",
-    "format-icons": [
-      "󰁻",
-      "󰁽",
-      "󰁿",
-      "󰂁",
-      "󰂃"
-    ],
-    "states": {
-      "warning": 20,
-      "critical": 10
+  "clock": {
+    "locale": "zh_CN.UTF-8",
+    "format": "{:%H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "format": {
+        "today": "<b><u>{}</u></b>"
+      }
     }
   },
   "tray": {
     "icon-size": 16,
-    "spacing": 8
+    "spacing": 10
+  },
+  "custom/screenrec": {
+    "exec": "if test -s \"$XDG_RUNTIME_DIR/shorin_screenrec/pid\"; then ICON_IDLE=' ' exec ~/.local/bin/shorin-screenrec status-json; else printf '%s\\n' '{\"text\":\" \",\"class\":\"idle\",\"tooltip\":\"屏幕录制 · 左键打开菜单，中键设置\"}'; fi",
+    "return-type": "json",
+    "interval": 300,
+    "signal": 9,
+    "on-click": "~/.local/bin/shorin-screenrec toggle",
+    "on-click-right": "~/.local/bin/shorin-screenrec stop",
+    "on-click-middle": "~/.local/bin/shorin-screenrec settings",
+    "disable-on-sleep": true
+  },
+  "custom/clipboard": {
+    "format": " ",
+    "tooltip-format": "剪贴板    Super + A\n右键清空历史，中键重启监听",
+    "on-click": "~/.local/bin/clipboard-ui.sh",
+    "on-click-right": "cliphist wipe",
+    "on-click-middle": "pkill wl-paste || true; wl-paste --type text --watch cliphist store & wl-paste --type image --watch cliphist store &"
+  },
+  "custom/screenshot": {
+    "format": " ",
+    "tooltip-format": "区域截图    右键打开菜单\nSuper + Shift + S   /   Print",
+    "on-click": "~/.config/waybar/scripts/screenshot.sh",
+    "on-click-right": "~/.config/waybar/scripts/power-screenshot.sh"
   },
   "custom/notifications": {
-    "format": "󰂚 {}",
-    "exec": "~/.local/bin/notif-history.sh --count",
-    "interval": 15,
-    "on-click": "~/.local/bin/notif-history.sh",
-    "tooltip": false
+    "exec": "~/.config/waybar/orbit/notifications count",
+    "return-type": "json",
+    "interval": 45,
+    "on-click": "~/.config/waybar/orbit/notifications open",
+    "disable-on-sleep": true
+  },
+  "network": {
+    "interval": 5,
+    "format-wifi": "󰤨  {essid}",
+    "format-ethernet": "󰈀  有线",
+    "format-disconnected": "󰤭  离线",
+    "max-length": 16,
+    "tooltip-format": "{ifname}   {ipaddr}\n↓ {bandwidthDownBytes}   ↑ {bandwidthUpBytes}\n中键启动网络托盘",
+    "tooltip-format-wifi": "{essid}   {signalStrength}%\n{ifname}   {ipaddr}\n↓ {bandwidthDownBytes}   ↑ {bandwidthUpBytes}\n中键启动网络托盘",
+    "on-click": "foot --app-id network-tui -e ~/.config/waybar/scripts/select-network-tui.sh",
+    "on-click-right": "nm-connection-editor",
+    "disable-on-sleep": true,
+    "on-click-middle": "nm-applet --indicator"
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰝟  静音",
+    "format-icons": {
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ]
+    },
+    "on-click": "if command -v pavucontrol >/dev/null; then pavucontrol; else kcmshell6 kcm_pulseaudio; fi",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip-format": "{desc}"
+  },
+  "battery": {
+    "interval": 30,
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-plugged": "󰚥  {capacity}%",
+    "format-full": "󰁹  {capacity}%",
+    "format-icons": [
+      "󰂎",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
+    ],
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "tooltip-format": "电量   {capacity}%   {time}",
+    "disable-on-sleep": true
   }
 }

@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Orbit
+Description=Animated monochrome login for SDDM
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+Theme-Id=orbit
+Theme-API=2.0
+QtVersion=6

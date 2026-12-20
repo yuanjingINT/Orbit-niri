@@ -1,5 +1,5 @@
 #!/bin/sh
-# 执行电源动作（由 3 秒长按确认后调用）
+# 执行电源动作（由电源菜单调用）
 case "$1" in
   poweroff)  systemctl poweroff ;;
   reboot)    systemctl reboot ;;

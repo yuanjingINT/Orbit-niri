@@ -1,173 +1,185 @@
 #!/usr/bin/env bash
-# ==============================================================================
-#  Miniri — niri 极简桌面 rice 一键安装器
-#  风格参照 Nyxuri：依赖披露 → 确认 → 备份 → 部署 → 校验
-#  用法:  ./install.sh [--deps-only] [--no-deps] [--yes]
-# ==============================================================================
 set -euo pipefail
 
-SRC_DIR="$(cd -- "$(dirname -- "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
-CONF_DIR="$SRC_DIR/configs"
-STAMP="$(date +%Y%m%d-%H%M%S)"
+usage() {
+    cat <<'HELP'
+用法  ./install.sh [选项]
+  --dry-run      仅显示安装计划，不写入文件或安装软件
+  --no-deps      跳过 pacman，使用已有软件
+  --deps-only    只安装依赖，保留桌面配置
+  --sddm         同时安装 Orbit 登录主题，不启用或重启服务
+  -y, --yes      跳过安装确认
+  -h, --help     查看帮助
+HELP
+}
+die() { printf '错误  %s\n' "$*" >&2; exit 1; }
+warn() { printf '提示  %s\n' "$*" >&2; }
 
-C_RED=$'\033[31m'; C_GRN=$'\033[32m'; C_YLW=$'\033[33m'
-C_BLU=$'\033[34m'; C_RST=$'\033[0m'; C_BLD=$'\033[1m'
-
-ok()   { printf '%s  [✔]%s %s\n' "$C_GRN" "$C_RST" "$*"; }
-warn() { printf '%s  [!]%s %s\n' "$C_YLW" "$C_RST" "$*"; }
-bad()  { printf '%s  [✘]%s %s\n' "$C_RED" "$C_RST" "$*"; }
-info() { printf '%s  [i]%s %s\n' "$C_BLU" "$C_RST" "$*"; }
-head2() { printf '\n%s══ %s ══%s\n' "$C_BLD" "$*" "$C_RST"; }
-
-# ---------------------------------------------------------------- 参数解析
-DEPS=1; ASSUME_YES=0
+deps=1 only=0 dry=0 yes=0 sddm=0
 for arg in "$@"; do
     case "$arg" in
-        --deps-only) DEPS=1; SKIP_INSTALL=1 ;;
-        --no-deps)   DEPS=0 ;;
-        --yes|-y)    ASSUME_YES=1 ;;
-        *) warn "未知参数: $arg（忽略）" ;;
+        --dry-run) dry=1 ;;
+        --no-deps) deps=0 ;;
+        --deps-only) only=1 ;;
+        --sddm) sddm=1 ;;
+        -y|--yes) yes=1 ;;
+        -h|--help) usage; exit 0 ;;
+        *) die "不支持的参数 $arg，使用 --help 查看帮助" ;;
     esac
 done
-[ -n "${SKIP_INSTALL:-}" ] && DEPS=1
+(( deps || !only )) || die '--no-deps 和 --deps-only 不能同时使用'
+(( EUID != 0 || dry )) || die '请使用普通用户运行，需要系统权限时会调用 sudo'
+[[ $HOME = /* && $HOME != / && -d $HOME ]] || die '请检查 HOME 目录'
+root=$(cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd)
+src="$root/configs"
 
-ask() {  # ask 提示 [默认 y/n]
-    local prompt="$1" def="${2:-y}" reply
-    [ "$ASSUME_YES" = 1 ] && { echo "$prompt [Y/n] y (自动)"; return 0; }
-    printf '%s [y/N] ' "$prompt"
-    read -r reply </dev/tty || reply=""
-    [ -z "$reply" ] && reply="$def"
-    [[ "$reply" =~ ^[Yy] ]]
+# 只部署当前桌面的文件，保留用户其他配置和输入法。
+files=(
+    .config/niri/cursor-shake.kdl
+    .config/waybar/{config,style.css}
+    .config/waybar/orbit/{notifications,bell.svg,clipboard.svg,planet.svg,rec.svg,shot.svg}
+    .config/waybar/scripts/{power-screenshot,screenshot,select-network-tui}.sh
+    .config/{foot/foot.ini,fish/conf.d/miniri.fish,starship.toml,xdg-terminals.list}
+    .config/{fuzzel/fuzzel.ini,fuzzel/colors.ini,mako/config,autostart/nm-applet.desktop}
+    .local/bin/{toggle-bar,clipboard-ui,power-menu,power-run,notif-history,osd}.sh
+    .local/bin/shorin-screenrec
+    Pictures/Wallpapers/orbit-silver.png
+    .config/niri/config.kdl
+)
+packages=(niri waybar foot fish starship btop fuzzel mako swaylock swaybg
+          wl-clipboard cliphist jq libnotify playerctl brightnessctl wireplumber
+          grim slurp satty wf-recorder xdg-user-dirs xdg-terminal-exec
+          networkmanager network-manager-applet pavucontrol
+          ttf-jetbrains-mono-nerd noto-fonts-cjk adwaita-fonts)
+if (( sddm )); then packages+=(sddm xorg-server qt6-svg); fi
+
+printf '\nMiniri  ·  Orbit\n\n'
+missing=()
+if (( deps )); then
+    command -v pacman >/dev/null || die '自动安装依赖需要 pacman，其他发行版请使用 --no-deps'
+    if report=$(pacman -T "${packages[@]}"); then
+        :
+    else
+        [[ $? = 127 && -n $report ]] || die '无法检查软件包依赖'
+        mapfile -t missing <<< "$report"
+    fi
+    if (( ${#missing[@]} )); then
+        printf '待安装的软件包  %s\n' "${missing[*]}"
+    else
+        echo '软件包已齐全'
+    fi
+else
+    echo '已跳过软件包安装'
+fi
+
+check_target() {
+    local dst="$HOME/$1" parent
+    [[ ! -L $dst && ( ! -e $dst || -f $dst ) ]] || die "目标是链接或特殊文件，请先处理 $dst"
+    parent=$(dirname -- "$dst")
+    while [[ $parent != "$HOME" && $parent != / ]]; do
+        [[ ! -L $parent && ( ! -e $parent || -d $parent ) ]] || die "无法安全写入 $parent"
+        parent=$(dirname -- "$parent")
+    done
 }
 
-[ "$(id -u)" = 0 ] && { bad "请勿用 root 运行（安装器只写 \$HOME）"; exit 1; }
-[ -d "$CONF_DIR" ] || { bad "找不到配置目录: $CONF_DIR"; exit 1; }
-
-cat <<'BANNER'
-  ███╗   ███╗ ██╗ ████╗ ██╗ ██╗ ██████╗ ██╗
-  ████╗ ████║ ██║██╔══██╗██║██║██╔═══╝ ██║
-  ██╔████╔██║ ██║██████╔╝██║██║██║     ██║
-  ██║╚██╔╝██║ ██║██╔══██╗██║██║██║     ██║
-  ██║ ╚═╝ ██║ ██║██║ ╚═╝ ██║██║╚██████╗██║
-  ╚═╝     ╚═╝ ╚═╝╚═╝     ╚═╝╚═╝ ╚═════╝╚═╝
-  Miniri · niri minimal rice installer
-BANNER
-
-# ---------------------------------------------------------------- 1. 依赖
-CORE_PKGS=(niri waybar fastfetch kitty swaybg fuzzel nvim
-           quickshell fcitx5 fcitx5-rime ttf-jetbrains-mono-nerd)
-AUR_PKGS=(msime-bin)   # 水杉输入法，仅 AUR
-
-head2 "1/5 依赖检查"
-missing=()
-for p in "${CORE_PKGS[@]}"; do
-    pacman -Qi "$p" &>/dev/null || missing+=("$p")
-done
-if [ ${#missing[@]} -eq 0 ]; then
-    ok "核心依赖齐了"
-else
-    warn "缺少 ${#missing[@]} 个包: ${missing[*]}"
-    if [ "$DEPS" = 1 ] && ask "现在用 pacman 安装这些包？"; then
-        sudo pacman -S --needed "${missing[@]}"
-        ok "核心依赖安装完成"
-    else
-        warn "跳过依赖安装（ rice 可能不完整）"
-    fi
-fi
-
-# AUR：水杉输入法（可选）
-if [ "$DEPS" = 1 ]; then
-    if pacman -Qi msime-bin &>/dev/null; then
-        ok "水杉输入法已安装"
-    else
-        info "水杉输入法 (msime-bin) 未安装 —— 这是默认中文输入法"
-        if command -v yay &>/dev/null; then
-            ask "用 yay 安装 msime-bin？" && yay -S --needed msime-bin || warn "跳过水杉"
-        elif command -v paru &>/dev/null; then
-            ask "用 paru 安装 msime-bin？" && paru -S --needed msime-bin || warn "跳过水杉"
-        else
-            warn "没有 yay/paru，可稍后手动: yay -S msime-bin"
+if (( !only )); then
+    printf '目标目录  %s\n' "$HOME"
+    for path in "${files[@]}"; do
+        [[ -f "$src/$path" ]] || die "安装包缺少 $path"
+        check_target "$path"
+        if [[ ! -e "$HOME/$path" ]]; then
+            printf '  新增  %s\n' "$path"
+        elif ! cmp -s "$src/$path" "$HOME/$path" || [[ -x "$src/$path" && ! -x "$HOME/$path" ]]; then
+            printf '  备份并更新  %s\n' "$path"
         fi
+    done
+    check_target .local/bin/orbit-wall
+    echo '尝试在本机编译 orbit-wall，未安装编译工具时可使用 swaybg'
+    if (( sddm )); then
+        echo '使用 sudo 安装 /usr/share/sddm/themes/orbit 和 /etc/sddm.conf.d/99-orbit.conf'
     fi
 fi
-
-# ---------------------------------------------------------------- 2. 备份
-head2 "2/5 备份现有配置"
-backup_dirs=()
-for d in niri waybar fastfetch quickshell kitty zmuse fcitx5 fcitx5-rime; do
-    [ -e "$HOME/.config/$d" ] && backup_dirs+=("$HOME/.config/$d")
-done
-if [ ${#backup_dirs[@]} > 0 ]; then
-    BACKUP="$HOME/.config/miniri-backup-$STAMP.tar.gz"
-    tar -czf "$BACKUP" "${backup_dirs[@]}" 2>/dev/null || true
-    ok "旧配置已备份 → $BACKUP"
-else
-    info "没有旧配置，全新安装"
+if (( dry )); then echo '预览结束，未执行安装'; exit 0; fi
+if (( !yes )); then
+    read -r -p '按此计划继续？[y/N] ' answer </dev/tty || die '无法读取确认，可用 --yes 自动安装'
+    [[ $answer =~ ^[yY]([eE][sS])?$ ]] || { echo '已取消'; exit 0; }
 fi
+if (( ${#missing[@]} )); then
+    opts=(--needed)
+    if (( yes )); then opts+=(--noconfirm); fi
+    sudo pacman -S "${opts[@]}" "${missing[@]}"
+fi
+if (( only )); then echo '依赖检查完成'; exit 0; fi
 
-# ---------------------------------------------------------------- 3. 部署
-head2 "3/5 部署 Miniri 配置"
-cp -a "$CONF_DIR/.config/." "$HOME/.config/"
-mkdir -p "$HOME/.local/bin" "$HOME/.local/src"
-cp -a "$CONF_DIR/.local/bin/." "$HOME/.local/bin/"
-cp -a "$CONF_DIR/.local/src/." "$HOME/.local/src/"
-cp -a "$CONF_DIR/.miyu" "$HOME/" 2>/dev/null || true
-ok "配置已部署（.config / .local / .miyu）"
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+# 先校验，再写入。--no-deps 允许只准备配置。
+if command -v niri >/dev/null; then
+    niri validate -c "$src/.config/niri/config.kdl"
+else
+    warn '未找到 niri，跳过配置校验'
+fi
+if command -v foot >/dev/null; then foot -C -c "$src/.config/foot/foot.ini"; fi
+if command -v jq >/dev/null; then jq -e 'type == "object"' "$src/.config/waybar/config" >/dev/null; fi
+if command -v fish >/dev/null; then fish -n "$src/.config/fish/conf.d/miniri.fish"; fi
 
-# 可执行权限兜底
-chmod +x "$HOME/.local/bin/"*.sh "$HOME/.local/bin/"{fastfetch,fastfetch-3d,arch3d,kskbl,zmuse} 2>/dev/null || true
-
-# ---------------------------------------------------------------- 4. 构建
-head2 "4/5 可选构建"
-if [ ! -x "$HOME/.local/bin/arch3d" ] && command -v cc &>/dev/null; then
-    if cc -std=c11 -O2 -Wall "$HOME/.local/src/arch.c/arch.c" \
-         -o "$HOME/.local/bin/arch3d" -lm 2>/dev/null; then
-        ok "arch3d（3D 字符动画）编译完成"
+wall="$src/.local/src/orbit-wall"
+if command -v cc >/dev/null && command -v wayland-scanner >/dev/null &&
+   command -v pkg-config >/dev/null && pkg-config --exists wayland-client wayland-protocols libpng; then
+    cp "$wall"/{build.sh,orbit-wall.c,layer-shell.xml} "$tmp/"
+    if sh "$tmp/build.sh"; then
+        files+=(.local/bin/orbit-wall)
     else
-        warn "arch3d 编译失败，保留包内二进制"
+        warn '壁纸程序编译失败，保留已有程序或使用 swaybg'
     fi
 else
-    ok "arch3d 使用包内预编译二进制"
-fi
-if [ ! -x "$HOME/.local/bin/kskbl" ] && command -v cargo &>/dev/null; then
-    info "kskbl 二进制缺失且有 cargo —— 编译需要几分钟"
-    ask "现在编译 kskbl？" n && {
-        (cd "$CONF_DIR/kskbl-rust" && cargo build --release \
-         && cp target/release/kskbl "$HOME/.local/bin/") && ok "kskbl 编译完成" || warn "kskbl 编译失败"
-    }
+    warn '未检测到完整编译环境，保留已有程序或使用 swaybg'
 fi
 
-# ---------------------------------------------------------------- 5. 收尾
-head2 "5/5 收尾"
-# 输入法环境变量（需要 root，问一下）
-if [ -f "$HOME/etc-environment.d/fcitx5.conf" ] || [ -f "$CONF_DIR/etc-environment.d/fcitx5.conf" ]; then
-    ETC_SRC="$CONF_DIR/etc-environment.d/fcitx5.conf"
-    if [ ! -f /etc/environment.d/fcitx5.conf ]; then
-        if ask "安装输入法环境变量到 /etc/environment.d/（需要 sudo）？"; then
-            sudo cp "$ETC_SRC" /etc/environment.d/ && ok "环境变量已安装（重新登录后生效）"
+backup=''
+changed=()
+for path in "${files[@]}"; do
+    from="$src/$path"
+    if [[ $path = .local/bin/orbit-wall ]]; then from="$tmp/orbit-wall"; fi
+    dest="$HOME/$path"
+    if cmp -s "$from" "$dest" && [[ ! -x $from || -x $dest ]]; then continue; fi
+    if [[ -f $dest ]]; then
+        if [[ -z $backup ]]; then
+            mkdir -p "$HOME/.local/state/miniri"
+            backup=$(mktemp -d "$HOME/.local/state/miniri/$(date +%Y%m%d-%H%M%S).XXXXXX")
+            printf '备份目录  %s\n' "$backup"
         fi
+        mkdir -p "$backup/$(dirname -- "$path")"
+        cp -a -- "$dest" "$backup/$path"
     fi
+    changed+=("$path")
+    mode=644
+    if [[ -x $from ]]; then mode=755; fi
+    install -D -m "$mode" "$from" "$tmp/stage/$path"
+done
+
+# 同目录重命名，避免 Niri 读取到未写完的配置。
+for path in "${changed[@]}"; do
+    dest="$HOME/$path"
+    mkdir -p "$(dirname -- "$dest")"
+    pending=$(mktemp -- "$dest.miniri.XXXXXX")
+    cp --preserve=mode "$tmp/stage/$path" "$pending"
+    mv -fT -- "$pending" "$dest"
+done
+printf '用户文件更新完成，共 %d 项\n' "${#changed[@]}"
+
+if (( sddm )); then
+    for name in Main.qml planet.svg metadata.desktop 99-orbit.conf; do
+        from="$root/sddm/orbit/$name"
+        dest="/usr/share/sddm/themes/orbit/$name"
+        if [[ $name = 99-orbit.conf ]]; then
+            from="$root/sddm/$name"
+            dest="/etc/sddm.conf.d/$name"
+        fi
+        if ! cmp -s "$from" "$dest"; then
+            sudo install -D --backup=numbered -m 644 "$from" "$dest"
+        fi
+    done
+    echo 'SDDM 主题已部署，未修改服务启用状态'
 fi
-# 配置合法性
-if niri validate -c "$HOME/.config/niri/config.kdl" &>/dev/null; then
-    ok "niri 配置校验通过"
-else
-    bad "niri 配置校验失败，请检查 ~/.config/niri/config.kdl"
-fi
-
-cat <<DONE
-${C_BLD}${C_GRN}
-  ✔ Miniri 安装完成！${C_RST}
-
-  下一步：
-   1. 设置壁纸：编辑 ~/.config/niri/config.kdl，
-      搜索 "TODO(使用者)"，按注释换成自己的壁纸路径
-   2. 重启 niri（登出再登入，或 Mod+Shift+/ 退出后重进）
-   3. miyu / kskbl 等工具按需自行安装
-
-  快捷键速查：
-   Super+B  显示/隐藏状态栏      Super+A  剪贴板面板
-   完整键位：~/.config/niri/binds.kdl
-
-  想反悔：~/.config/miniri-backup-$STAMP.tar.gz 里是你原来的配置
-DONE
+echo '下次登录 Niri 后全部生效。Super+B 状态栏 · Super+T 终端 · Super+M btop'

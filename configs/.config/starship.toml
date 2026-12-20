@@ -1,0 +1,42 @@
+# Minimal single-line prompt
+add_newline = false
+format = '$directory$git_branch$git_status$character'
+right_format = ''
+
+[directory]
+style = 'bold #e2e4e7'
+format = '[$path]($style)[$read_only]($read_only_style) '
+read_only = ' ro'
+read_only_style = '#d6ab7b'
+truncation_length = 3
+truncation_symbol = ''
+truncate_to_repo = true
+fish_style_pwd_dir_length = 0
+
+[git_branch]
+format = '[$branch]($style) '
+style = '#989da5'
+truncation_length = 22
+truncation_symbol = '…'
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = '#bcbfc5'
+conflicted = '!'
+deleted = '−'
+modified = '•'
+renamed = '→'
+staged = '+'
+untracked = '?'
+stashed = ''
+ahead = '↑'
+behind = '↓'
+diverged = '↕'
+
+[character]
+success_symbol = '[❯](bold #f2f2f2)'
+error_symbol = '[❯](bold #ff8585)'
+vimcmd_symbol = '[❮](bold #f2f2f2)'
+vimcmd_replace_one_symbol = '[❮](bold #e3b77d)'
+vimcmd_replace_symbol = '[❮](bold #e3b77d)'
+vimcmd_visual_symbol = '[❮](bold #92c6d5)'

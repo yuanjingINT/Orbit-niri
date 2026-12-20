@@ -1,7 +1,5 @@
 #!/bin/sh
-# 显示/隐藏 waybar 状态栏（Super+B）
-if pgrep -x waybar >/dev/null 2>&1; then
-    pkill -x waybar
-else
-    setsid waybar >/dev/null 2>&1 &
+# Super+B. Limit the toggle to this user's Waybar.
+if ! pkill -u "$(id -u)" -x waybar; then
+    MALLOC_ARENA_MAX=2 setsid waybar </dev/null >/dev/null 2>&1 &
 fi

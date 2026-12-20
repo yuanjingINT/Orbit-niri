@@ -1,55 +1,74 @@
-# Miniri
+# Miniri · Orbit
 
-niri 极简桌面 rice · 一键安装器（风格参照 Nyxuri）
+适用于 Arch Linux 的轻量 Niri 桌面。纯黑 Waybar、银灰焦点环、半透明 Foot 和静态星环壁纸。按下 Super + M 或点击状态栏的资源读数，就能在 Foot 里打开 btop。
 
-## 一键安装
+![Waybar 状态栏](docs/waybar.png)
 
-```sh
-tar -xzf miniri-installer.tar.gz
-cd miniri
-./install.sh          # 交互模式：每步确认
-./install.sh --yes    # 全自动
-./install.sh --no-deps  # 只部署配置，不装包
-```
+![Orbit 星环壁纸](configs/Pictures/Wallpapers/orbit-silver.png)
 
-## 安装器做什么
+## 安装
 
-1. **依赖检查** — niri / waybar / fastfetch / kitty / swaybg / fuzzel / nvim /
-   quickshell / fcitx5 / Nerd Font，缺啥问你要不要 pacman 装；
-   水杉输入法（msime-bin，AUR）单独确认
-2. **备份** — 已有配置打包到 ~/.config/miniri-backup-<时间戳>.tar.gz
-3. **部署** — .config / .local / .miyu 全部就位
-4. **构建** — arch3d 缺二进制时现场编译；kskbl 可选 cargo 编译
-5. **收尾** — fcitx5 环境变量（可选 sudo）、niri validate 校验
+用普通用户运行。默认显示变更清单，确认后才会用 pacman 安装缺少的依赖，并备份即将覆盖的文件。完成后重新登录 Niri。
 
-## 装完之后
-
-- 壁纸：编辑 ~/.config/niri/config.kdl 搜 `TODO(使用者)`
-- 重启 niri 生效
-- Super+B 状态栏开关 / Super+A 剪贴板
-
-## 目录
-
-```
-miniri/
-├── install.sh        # 一键安装器
-├── configs/          # 已清洗的 rice（无个人路径/密钥）
-│   ├── .config/{niri,waybar,fastfetch,quickshell,kitty,zmuse,fcitx5,...}
-│   ├── .local/{bin,src}
-│   ├── .miyu/
-│   ├── kskbl-rust/
-│   └── etc-environment.d/
-└── README.md
-```
-
-## 一键安装（curl | bash）
-
-```sh
-# GitHub（推荐）
+```bash
 curl -fsSL https://raw.githubusercontent.com/yuanjingINT/miniri/main/bootstrap.sh | bash
-
-# GitLab 镜像
-curl -fsSL https://git.tuxai.org/personal/miniri/-/raw/main/bootstrap.sh | bash
 ```
 
-引导脚本自动优先 GitHub，拉不动时回退 GitLab 镜像。
+也可以先查看源码和安装计划。
+
+```bash
+git clone https://github.com/yuanjingINT/miniri.git
+cd miniri
+./install.sh --dry-run
+./install.sh
+```
+
+| 选项 | 效果 |
+| --- | --- |
+| `--dry-run` | 只预览文件和依赖变更 |
+| `--no-deps` | 跳过 pacman，使用已有依赖 |
+| `--deps-only` | 只处理依赖，跳过桌面文件 |
+| `--sddm` | 额外部署 SDDM 登录主题 |
+| `--yes` | 自动确认安装，包括 pacman 操作 |
+
+安装器按 [文件清单](install.sh) 部署，保留已有输入法和其他应用配置。相同文件会跳过，遇到目标路径上的符号链接会停止。默认不卸载软件、不切换登录管理器、不启停服务。网络菜单需要已配置的 NetworkManager。
+
+## 快捷键
+
+| 按键 | 操作 |
+| --- | --- |
+| Super + B | 隐藏或启动 Waybar |
+| Super + T | 打开 Foot，使用 Fish 和 Starship |
+| Super + M | 打开 btop |
+| Super + D | 打开 Fuzzel |
+| Super + A | 查看剪贴板历史 |
+| Super + X | 打开电源菜单 |
+| Super + Shift + S 或 Print | 截图菜单 |
+| Super + Alt + L | 锁屏 |
+| Super + Shift + / | 显示更多快捷键 |
+
+完整键位见 [config.kdl](configs/.config/niri/config.kdl)。Super + Y 保留为可选翻译快捷键，需自行提供 `~/local-translator/scripts/translate_now.py`。
+
+## 壁纸和状态栏
+
+- 有 C 编译器、pkgconf、wayland、wayland-protocols 和 libpng 时，安装器会在临时目录编译 [orbit-wall](configs/.local/src/orbit-wall)，多块屏幕共享一份图片数据。没有可执行文件时由 swaybg 显示壁纸。
+- 剪贴板优先使用 cliphist-tui，缺少时使用 Fuzzel。录屏优先使用 wl-screenrec，缺少时使用 wf-recorder。网络托盘可用鼠标中键按需启动。
+- [Waybar 配置](configs/.config/waybar/config) 默认使用 `zh_CN.UTF-8` 和 Intel 的 `coretemp`。其他环境可调整时钟的 `locale` 和温度传感器的 `hwmon-name`。
+- 在 Niri 会话里运行 `python3 tools/measure.py`，可采样 10 秒并查看桌面组件的平均 PSS 内存及 CPU 占用。
+
+## 可选的 SDDM 登录主题
+
+![Orbit 登录界面](docs/login-preview.png)
+
+运行 `./install.sh --sddm` 会同时部署桌面和 [Orbit 主题](sddm/orbit)，将主题写到 `/usr/share/sddm/themes/orbit/`，并安装 [99-orbit.conf](sddm/99-orbit.conf)。登录界面使用 X11 和 Qt Quick 软件渲染，进入桌面后仍是 Wayland。已有同名系统文件会在原目录保留编号备份。使用其他登录管理器时可跳过这一步。
+
+## 备份和检查
+
+有文件被覆盖时，安装器会打印 `~/.local/state/miniri/` 下的备份目录。将该目录的内容按原路径复制回家目录即可恢复被覆盖的文件。新建文件、软件包和 SDDM 系统文件不在用户备份里。
+
+```bash
+# 把目录名换成安装结束时显示的备份目录名
+cp -a "$HOME/.local/state/miniri/备份目录名/." "$HOME/"
+```
+
+运行 `./tools/test-install.sh` 可在临时家目录测试安装、重复运行、恢复、链接保护和壁纸回退。

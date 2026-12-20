@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NetworkManager Applet
+Exec=nm-applet
+Terminal=false
+NoDisplay=true
+NotShowIn=KDE;GNOME;niri;
+X-GNOME-UsesNotifications=true

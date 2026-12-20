@@ -1,256 +1,97 @@
-@import url("./materia-colors.css");
-
+/* Orbit · one opaque surface, 36 logical pixels on every output. */
 * {
-    font-family: "Material Symbol Rounded", "JetBrainsMono Nerd Font", "Noto Sans CJK SC", Noto Sans;
+    font-family: "Adwaita Sans", "JetBrainsMono Nerd Font Propo", "Noto Sans CJK SC";
     font-size: 14px;
+    font-weight: 400;
+    font-feature-settings: "tnum";
+    min-height: 0;
+    box-shadow: none;
+    text-shadow: none;
+    transition: none;
 }
-
-window#waybar {
-    background-color: @background;
-    transition: background-color 0.25s;
-    color: @on_surface;
-    padding: 5px;
+window#waybar, window#waybar.empty { background: #000; color: #f7f7f8; }
+.modules-left { padding-left: 10px; }
+.modules-right { padding-right: 10px; }
+#custom-moss, #custom-clipboard, #custom-screenshot, #custom-screenrec, #custom-notifications,
+#cpu, #memory, #temperature, #network, #pulseaudio, #battery {
+    margin: 4px 0;
+    border-radius: 7px;
+    padding: 0 9px;
+    transition: none;
 }
-
-window#waybar.empty {
-    background-color: transparent;
+#custom-moss:hover, #custom-clipboard:hover, #custom-screenshot:hover, #custom-screenrec:hover,
+#custom-notifications:hover, #cpu:hover, #memory:hover, #temperature:hover, #network:hover,
+#pulseaudio:hover, #battery:hover { background-color: #242424; }
+#custom-moss, #custom-clipboard, #custom-screenshot, #custom-screenrec.idle, #custom-notifications {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 18px 18px;
+    min-width: 34px;
+    padding: 0;
 }
-
-window#waybar.hidden {
-    opacity: 0.2;
+#custom-moss {
+    background-image: url("orbit/planet.svg");
+    background-size: 26px 26px;
+    min-width: 38px;
+    margin-right: 8px;
 }
-
-window .modules-left {
-    padding: 0px;
-    transition: opacity 0.25s; 
-}
-
-window .modules-right {
-    padding: 0px;
-}
-
-window#waybar.empty .modules-left {
-    color: transparent;
-}
-
-window#waybar.empty .modules-right {
-    color: transparent;
-}
-
-window#waybar.empty #scratchpad:hover {
-    color: @on_surface;
-    transition: color 0.25s, padding 0.25s, background-color 0.25s;
-    background-color: @background;
-}
-
-window#waybar.empty #cpu:hover {
-    color: @on_surface;
-    transition: color 0.25s, padding 0.25s, background-color 0.25s;
-    background-color: @background;
-}
-
-window#waybar.empty #memory:hover {
-    color: @on_surface;
-    transition: color 0.25s, padding 0.25s, background-color 0.25s;
-    background-color: @background;
-}
-
-window#waybar.empty #pulseaudio:hover {
-    color: @on_surface;
-    transition: color 0.25s, padding 0.25s, background-color 0.25s;
-    background-color: @background;
-}
-
-window#waybar.empty #network:hover {
-    color: @on_surface;
-    transition: color 0.25s, padding 0.25s, background-color 0.25s;
-    background-color: @background;
-}
-
-window#waybar.empty #power-profiles-daemon:hover {
-    color: @on_surface;
-    transition: color 0.25s, padding 0.25s, background-color 0.25s;
-    background-color: @background;
-}
-
-window#waybar.empty #battery:hover {
-    color: @on_surface;
-    transition: color 0.25s, padding 0.25s, background-color 0.25s;
-    background-color: @background;
-}
-
-window#waybar.empty #tray {
-    opacity: 0;
-}
-
-window#waybar.empty #tray:hover {
-    color: @on_surface;
-    transition: opacity 0.25s, padding 0.25s;
-    opacity: 1;
-    background-color: @background;
-}
-
-window#waybar.empty #clock:hover {
-    color: @on_surface;
-    transition: color 0.25s, padding 0.25s, background-color 0.25s;
-    background-color: @background;
-}
-
 #workspaces {
-    background-color: transparent;
-    margin: 0px;
-    color: @color7;
-    }
-
-window#waybar.empty #workspaces {
-    opacity: 0;
-    transition: opacity 0.25s;
+    margin: 6px 8px 6px 0;
+    border-right: 1px solid #303033;
+    padding-right: 12px;
 }
-
-window#waybar.empty #workspaces:hover {
-    opacity: 1;
-    transition: opacity 0.25s;
-    background-color: @background;
-}
-
 #workspaces button {
-    color: @on_surface;
-    padding: 0 5px;
-    background-color: transparent;
-    transition: background 0.15s, min-width 0.15s;
-    min-width: 19px;
-    border-width: 0px;
-    border-radius: 0;
-}
-
-#workspaces button:hover {
-    box-shadow: inset 0 3px 0 0 alpha(@primary, 0.5);
-    min-width: 19px;
-    border-width: 0px;
-}
-
-#workspaces button.focused {
-    box-shadow: inset 0 3px 0 0 @primary;
-    min-width: 30px;
-    border-width: 0px;
-}
-
-#workspaces button.urgent {
-    background-color: rgba(235, 77, 75, 0.8);
-}
-
-#mode {
-    background-color: transparent;
-    margin: 0px;
-    padding-left: 8px;
-    padding-right: 8px;
-}
-
-#tray {
-    margin-right: 3px;
-    margin-left: 8px;
-}
-
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right > widget:last-child > #workspaces {
-    margin-right: 0;
-}
-
-#clock {
-    background-color: transparent;
-    transition: color 0.25s;
-    padding: 0 2.5px;
-}
-
-#battery {
-    background-color: transparent;
-    transition: color 0.25s;
-    padding: 0 2.5px;
-}
-
-#battery.charging, #battery.plugged {
-    color: #26A65B;
-    background-color: transparent;
-    transition: color 0.25s;
-}
-
-window#waybar.empty #battery.charging, #battery.plugged {
-    color: transparent;
-}
-
-window#waybar.empty #battery.charging:hover, #battery.plugged {
-    color: #26A658
-}
-
-@keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: #000000;
-    }
-}
-
-/* Using steps() instead of linear as a timing function to limit cpu usage */
-#battery.critical:not(.charging) {
-    background-color: transparent;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: steps(12);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-#cpu {
-    background-color: transparent ;  
-    transition: color 0.25s;
-    padding: 0 2.5px;
-}
-
-#memory {
-    background-color: transparent;
-    transition: color 0.25s;
-    padding: 0 2.5px;
-}
-
-#network {
-    background-color: transparent;
-    transition: color 0.25s;
-    padding: 0 2.5px;
-}
-
-#pulseaudio {
-    background-color: transparent;
-    transition: color 0.25s;
-    padding: 0 2.5px;
-}
-
-#power-profiles-daemon {
-    background-color: transparent;
-    transition: color 0.25s;
-    padding: 0 2.5px;
-}
-
-#tray {
-    background-color: transparent;
-    transition: opacity 0.25s;
-    padding: 0 2.5px;
-}
-
-
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-    background-color: #eb4d4b;
-}
-
-#scratchpad {
+    font-weight: 600;
+    font-size: 13px;
+    color: #a5a5ab;
     background: transparent;
-    transition: color 0.25s;
+    border: none;
+    padding: 0 9px;
+    min-width: 0;
+    margin: 0 1px;
+    border-radius: 11px;
 }
-
-#scratchpad.empty {
-	background-color: transparent;
+#workspaces button:hover { background: #252527; color: white; }
+#workspaces button.active, #workspaces button.focused { color: black; background: #fafafa; padding: 0 12px; }
+#workspaces button.urgent { background: #ff635d; color: black; }
+#cpu { min-width: 60px; }
+#memory { min-width: 64px; }
+#temperature { min-width: 56px; }
+#window {
+    margin: 6px 0 6px 8px;
+    padding-left: 17px;
+    border-left: 1px solid #303033;
+    color: #b7b7be;
+    font-size: 13px;
 }
-
+window#waybar.empty #window { border: none; }
+#clock { font-size: 16px; font-weight: 600; padding: 0 10px; }
+#clock.date {
+    font-size: 13px;
+    font-weight: 400;
+    color: #d0d0d4;
+    margin: 6px 2px 6px 0;
+    border-right: 1px solid #3c3c41;
+    padding-right: 13px;
+}
+#tray { margin: 5px 10px 5px 0; border-right: 1px solid #303033; padding-right: 16px; }
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+#custom-clipboard { background-image: url("orbit/clipboard.svg"); }
+#custom-screenshot { background-image: url("orbit/shot.svg"); }
+#custom-screenrec.idle { background-image: url("orbit/rec.svg"); }
+#custom-notifications {
+    background-image: url("orbit/bell.svg");
+    background-position: 8px center;
+    padding: 0 8px 0 30px;
+    min-width: 9px;
+    font-size: 13px;
+}
+#network { margin-left: 9px; }
+#battery { padding-right: 8px; }
+#network.disconnected, #pulseaudio.muted { color: #a6a6ad; }
+#cpu.warning, #memory.warning, #temperature.warning, #battery.warning:not(.charging) { color: #ffc477; }
+#cpu.critical, #memory.critical, #temperature.critical, #battery.critical:not(.charging),
+#custom-screenrec.recording { color: #ff6868; font-weight: 600; }
+tooltip { background: #080808; border: 1px solid #353535; border-radius: 10px; }
+tooltip label { color: white; font-size: 13px; padding: 5px; }
