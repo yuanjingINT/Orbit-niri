@@ -53,7 +53,7 @@ packages=(niri waybar foot fish starship btop fuzzel mako swaylock swaybg
           ttf-jetbrains-mono-nerd noto-fonts-cjk adwaita-fonts)
 if (( sddm )); then packages+=(sddm xorg-server qt6-svg); fi
 
-printf '\nMiniri  ·  Orbit\n\n'
+printf '\nOrbit-niri\n\n'
 missing=()
 if (( deps )); then
     command -v pacman >/dev/null || die '自动安装依赖需要 pacman，其他发行版请使用 --no-deps'

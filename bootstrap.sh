@@ -6,8 +6,14 @@ for cmd in curl tar mktemp; do
 done
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
-curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 12 \
-    https://codeload.github.com/yuanjingINT/miniri/tar.gz/refs/heads/main \
-    -o "$tmp/miniri.tar.gz"
-tar -xzf "$tmp/miniri.tar.gz" -C "$tmp" --no-same-owner
-bash "$tmp/miniri-main/install.sh" "$@"
+mkdir -p "$tmp/source"
+archive="$tmp/source.tar.gz"
+download() {
+    curl -fsSL --proto '=https' --proto-redir '=https' --retry 2 --connect-timeout 12 --max-time 75 \
+        "https://codeload.github.com/yuanjingINT/$1/tar.gz/refs/heads/main" -o "$archive"
+}
+# Keep a short transition path for the same repository under its former name.
+download Orbit-niri || download miniri
+tar -xzf "$archive" -C "$tmp/source" --no-same-owner --strip-components=1
+test -f "$tmp/source/install.sh"
+bash "$tmp/source/install.sh" "$@"

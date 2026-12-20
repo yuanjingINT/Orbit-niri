@@ -1,6 +1,6 @@
-# Miniri · Orbit
+# Orbit-niri
 
-适用于 Arch Linux 的轻量 Niri 桌面。纯黑 Waybar、银灰焦点环、半透明 Foot 和静态星环壁纸。按下 Super + M 或点击状态栏的资源读数，就能在 Foot 里打开 btop。
+适用于 Arch Linux 的轻量 Niri 桌面，原名 Miniri。纯黑 Waybar、银灰焦点环、半透明 Foot 和静态星环壁纸。按下 Super + M 或点击状态栏的资源读数，就能在 Foot 里打开 btop。
 
 ![Waybar 状态栏](docs/waybar.png)
 
@@ -11,14 +11,14 @@
 用普通用户运行。默认显示变更清单，确认后才会用 pacman 安装缺少的依赖，并备份即将覆盖的文件。完成后重新登录 Niri。
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/yuanjingINT/miniri/main/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/yuanjingINT/Orbit-niri/main/bootstrap.sh | bash
 ```
 
 也可以先查看源码和安装计划。
 
 ```bash
-git clone https://github.com/yuanjingINT/miniri.git
-cd miniri
+git clone https://github.com/yuanjingINT/Orbit-niri.git
+cd Orbit-niri
 ./install.sh --dry-run
 ./install.sh
 ```
