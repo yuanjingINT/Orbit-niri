@@ -1,0 +1,5 @@
+# Keep unused legacy executables out of the source archive downloaded by bootstrap.sh.
+configs/.local/bin/zmuse export-ignore
+configs/.local/bin/kskbl export-ignore
+configs/.local/bin/arch3d export-ignore
+configs/.local/src/arch.c/arch3d export-ignore
